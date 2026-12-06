@@ -73,6 +73,7 @@ GoPurgeDisk/
 ├── app.go                      # 前后端绑定接口与任务生命周期管理
 ├── wails.json                  # Wails 构建与版本元数据配置
 ├── build/                      # 应用图标与 Windows manifest 资源
+├── doc/                        # 技术方案与项目文档
 ├── internal/
 │   ├── cleaner/                # 清理执行引擎与系统白名单保护
 │   ├── config/                 # 内置清理规则 (rules.json) 与配置加载
@@ -126,4 +127,4 @@ go test ./...
 
 - 清理系统级目录（如 `C:\Windows\Prefetch`、`C:\Windows\SoftwareDistribution\Download`）需要**以管理员身份运行**。
 - 删除重要目录前建议优先使用「移入回收站」模式，确认系统与应用正常后再清空回收站。
-- 更多架构与实现细节可参考项目内的 [技术方案文档](./Windows%20磁盘清理与空间分析工具技术方案.md)。
+- 更多架构与实现细节可参考项目内的 [技术方案文档](./doc/Windows%20磁盘清理与空间分析工具技术方案.md)。
