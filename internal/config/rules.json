@@ -1,0 +1,169 @@
+[
+  {
+    "id": "sys_temp",
+    "category": "system",
+    "name": "系统与用户临时文件",
+    "description": "Windows 及应用程序运行过程中产生的临时缓存文件，可安全清理",
+    "paths": [
+      "%TEMP%",
+      "C:\\Windows\\Temp"
+    ],
+    "patterns": ["*"],
+    "exclude_patterns": ["*.lock", "*.lck"],
+    "risk_level": "safe",
+    "require_admin": false
+  },
+  {
+    "id": "sys_prefetch",
+    "category": "system",
+    "name": "Windows 预读取缓存 (Prefetch)",
+    "description": "系统用于加速启动的预读取文件，清理后系统会自动重建",
+    "paths": [
+      "C:\\Windows\\Prefetch"
+    ],
+    "patterns": ["*.pf"],
+    "risk_level": "safe",
+    "require_admin": true
+  },
+  {
+    "id": "sys_wer_dumps",
+    "category": "system",
+    "name": "错误报告与崩溃转储 (WER / Minidump)",
+    "description": "Windows 错误报告队列、应用崩溃日志与蓝屏转储文件",
+    "paths": [
+      "%LOCALAPPDATA%\\CrashDumps",
+      "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive",
+      "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportQueue",
+      "C:\\Windows\\Minidump"
+    ],
+    "patterns": ["*"],
+    "risk_level": "safe",
+    "require_admin": false
+  },
+  {
+    "id": "sys_windows_update",
+    "category": "system",
+    "name": "Windows 更新下载缓存",
+    "description": "Windows Update 下载的安装包缓存（清理前自动检测 wuauserv 服务状态）",
+    "paths": [
+      "C:\\Windows\\SoftwareDistribution\\Download"
+    ],
+    "patterns": ["*"],
+    "risk_level": "moderate",
+    "require_admin": true,
+    "special_action": "wuauserv_check"
+  },
+  {
+    "id": "sys_recycle_bin",
+    "category": "system",
+    "name": "Windows 回收站",
+    "description": "调用 Win32 SHEmptyRecycleBinW 接口安全清空所有驱动器回收站",
+    "paths": [],
+    "patterns": ["*"],
+    "risk_level": "safe",
+    "require_admin": false,
+    "special_action": "recycle_bin"
+  },
+  {
+    "id": "browser_chrome",
+    "category": "browser",
+    "name": "Google Chrome 缓存",
+    "description": "仅清理网页缓存、代码缓存与 GPU 缓存，严格保留 Cookies、历史记录与密码",
+    "paths": [
+      "%LOCALAPPDATA%\\Google\\Chrome\\User Data"
+    ],
+    "patterns": ["Cache\\Cache_Data", "Cache", "Code Cache", "GPUCache", "ShaderCache"],
+    "risk_level": "safe",
+    "require_admin": false,
+    "special_action": "browser_profile"
+  },
+  {
+    "id": "browser_edge",
+    "category": "browser",
+    "name": "Microsoft Edge 缓存",
+    "description": "仅清理网页缓存、代码缓存与 GPU 缓存，严格保留 Cookies、历史记录与密码",
+    "paths": [
+      "%LOCALAPPDATA%\\Microsoft\\Edge\\User Data"
+    ],
+    "patterns": ["Cache\\Cache_Data", "Cache", "Code Cache", "GPUCache", "ShaderCache"],
+    "risk_level": "safe",
+    "require_admin": false,
+    "special_action": "browser_profile"
+  },
+  {
+    "id": "browser_firefox",
+    "category": "browser",
+    "name": "Mozilla Firefox 缓存",
+    "description": "仅清理 Firefox 各配置文件下的 cache2 磁盘缓存，保留书签与登录信息",
+    "paths": [
+      "%LOCALAPPDATA%\\Mozilla\\Firefox\\Profiles"
+    ],
+    "patterns": ["cache2"],
+    "risk_level": "safe",
+    "require_admin": false,
+    "special_action": "browser_profile"
+  },
+  {
+    "id": "dev_npm_pnpm",
+    "category": "developer",
+    "name": "Node.js (npm / pnpm) 缓存",
+    "description": "清理 npm 与 pnpm 本地包缓存目录，下次安装时会自动重新拉取",
+    "paths": [
+      "%LOCALAPPDATA%\\npm-cache",
+      "%APPDATA%\\npm-cache",
+      "%LOCALAPPDATA%\\pnpm\\store"
+    ],
+    "patterns": ["*"],
+    "risk_level": "safe",
+    "require_admin": false
+  },
+  {
+    "id": "dev_pip",
+    "category": "developer",
+    "name": "Python pip 缓存",
+    "description": "清理 pip 下载的 wheel 与源码包缓存",
+    "paths": [
+      "%LOCALAPPDATA%\\pip\\Cache"
+    ],
+    "patterns": ["*"],
+    "risk_level": "safe",
+    "require_admin": false
+  },
+  {
+    "id": "dev_go_cache",
+    "category": "developer",
+    "name": "Go 构建与模块下载缓存",
+    "description": "清理 go-build 编译缓存与 go/pkg/mod/cache 下载归档",
+    "paths": [
+      "%LOCALAPPDATA%\\go-build",
+      "%USERPROFILE%\\go\\pkg\\mod\\cache"
+    ],
+    "patterns": ["*"],
+    "risk_level": "safe",
+    "require_admin": false
+  },
+  {
+    "id": "dev_gradle_maven",
+    "category": "developer",
+    "name": "Java (Gradle / Maven) 缓存",
+    "description": "清理 Gradle 缓存目录（建议在无构建任务时执行）",
+    "paths": [
+      "%USERPROFILE%\\.gradle\\caches"
+    ],
+    "patterns": ["*"],
+    "risk_level": "moderate",
+    "require_admin": false
+  },
+  {
+    "id": "dev_cargo",
+    "category": "developer",
+    "name": "Rust Cargo 依赖缓存",
+    "description": "清理 Cargo registry 压缩包缓存",
+    "paths": [
+      "%USERPROFILE%\\.cargo\\registry\\cache"
+    ],
+    "patterns": ["*"],
+    "risk_level": "safe",
+    "require_admin": false
+  }
+]
